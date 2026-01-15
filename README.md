@@ -1,4 +1,4 @@
-# Training Session Planner
+# ConfigProject
 
 Full-stack assignment for showcasing React + NestJS skills inside a single Nx workspace. Candidates ship features for:
 

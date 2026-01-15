@@ -4,7 +4,7 @@ export function PlannerHero() {
   return (
     <header className={styles.hero}>
       <p className={styles.kicker}>Capability Studio</p>
-      <h1>Training Session Planner</h1>
+      <h1>ConfigProject</h1>
       <p className={styles.heroSubtitle}>
         Curate cohorts, enroll talent, and give instructors real-time visibility into
         attendance.

@@ -36,7 +36,14 @@ export interface EnrollmentPayload {
 }
 
 export const apiClient = {
-  getSessions: () => fetchJson('/sessions'),
+  getSessions: () => fetchJson<TrainingSession[]>('/sessions'),
+  getCategories: () => fetchJson<string[]>('/categories'),
+  enrollInSession: (sessionId: string, payload: EnrollmentPayload) =>
+    fetchJson<TrainingSession>(`/sessions/${sessionId}/enroll`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
 };
 
 export { API_BASE_URL };

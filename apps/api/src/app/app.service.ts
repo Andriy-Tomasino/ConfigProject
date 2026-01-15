@@ -11,6 +11,29 @@ import {
 export class AppService {
   private readonly sessions: TrainingSession[] = sessionsSeed;
 
+  constructor(){}
+
+  getSessions():TrainingSession[]{
+    return this.sessions.map((s) => this.cloneSession(s));
+  }
+
+  getCategories(): string[]{
+    const categories = this.sessions.flatMap((s) => s.category);
+    return [...new Set(categories)];
+  }
+
+  enrollInSession(sessionId:string, payload:EnrollParticipantPayload){
+    const session = this.findSession(sessionId);
+
+    const enrollment: Enrollment = {
+      id: `enroll-${Date.now()}`,
+      ...payload,
+    };
+
+    session.enrollments.push(enrollment);
+
+    return this.cloneSession(session);
+  }
 
   private findSession(sessionId: string): TrainingSession {
     const session = this.sessions.find((item) => item.id === sessionId);
